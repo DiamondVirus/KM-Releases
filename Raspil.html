@@ -370,7 +370,9 @@ main>section>[id^=t]:not(#t0):not(#tabs){flex:1 1 0;min-height:0;overflow:auto}
 /* Android WebView: меньше перерисовок, без «резинки» и подсветки касаний */
 html.android{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 html.android body{overscroll-behavior:none}
-html.android .scroll,html.android main>aside,html.android main>section{overscroll-behavior:contain}
+/* .scroll (вкладки на телефоне — блок во всю высоту содержимого, сам не прокручивается) сюда НЕ входит:
+   overscroll-behavior:contain запрещал передачу жеста прокрутки странице — вкладка «не пролистывалась». */
+html.android main>aside,html.android main>section{overscroll-behavior:contain}
 html.android button,html.android summary{cursor:default}
 html.android #types button{min-height:58px}
 
@@ -818,7 +820,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
 </script>
 <script>
-window.APP_BUILT='2026-12-28T06:03:33Z';
+window.APP_BUILT='2026-12-28T06:31:56Z';
 // Базы данных из файла «Распил»
 const $=id=>document.getElementById(id);
 const DEC={
@@ -12928,9 +12930,9 @@ setTimeout(buildUI, 1500);
 
   // Версия каждой программы (сравнивается с версией из тега релиза).
   var CH={
-    web:     {pref:'web-v',     ver:'1.0.5', name:'«Распил» — веб-версия',                file:'Raspil.html',                   re:/\.html?$/i},
-    win:     {pref:'win-v',     ver:'1.0.5', name:'«Мой мебельный» — установщик Windows', file:'Moy_Mebelny_Installer.exe',    re:/\.exe$/i},
-    android: {pref:'android-v', ver:'1.0.5', name:'«Мой мебельный» — приложение Android', file:'Moy_Mebelny.apk',               re:/\.apk$/i}
+    web:     {pref:'web-v',     ver:'1.0.6', name:'«Распил» — веб-версия',                file:'Raspil.html',                   re:/\.html?$/i},
+    win:     {pref:'win-v',     ver:'1.0.6', name:'«Мой мебельный» — установщик Windows', file:'Moy_Mebelny_Installer.exe',    re:/\.exe$/i},
+    android: {pref:'android-v', ver:'1.0.6', name:'«Мой мебельный» — приложение Android', file:'Moy_Mebelny.apk',               re:/\.apk$/i}
   };
   var ORDER=['web','win','android'];
 
